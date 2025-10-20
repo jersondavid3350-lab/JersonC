@@ -1,0 +1,124 @@
+﻿@model List<CRUDData.Modelo.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+
+<div class="container mt-4">
+    <h2>Usuarios Registrados</h2>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Sexo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.Nombre</td>
+                    <td>@usuario.FechaNacimiento</td>
+                    <td>@usuario.Sexo</td>
+                    <td>
+                        <!-- Botón que abre el modal de edición -->
+                        <button class="btn btn-primary btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editarModal"
+                                data-id="@usuario.Id"
+                                data-nombre="@usuario.Nombre"
+                                data-fechanac="@usuario.FechaNacimiento"
+                                data-sexo="@usuario.Sexo">
+                            Editar
+                        </button>
+
+                        <!-- Enlace para eliminar -->
+                        <a href="/Usuario/Eliminar/@usuario.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mb-3 text-start">
+        <a asp-controller="Usuario" asp-action="Usuarios" class="btn btn-primary">
+             Crear Nuevo Usuario
+        </a>
+    </div>
+</div>
+
+<!-- Modal de edición -->
+<div class="modal fade" id="editarModal" tabindex="-1" aria-labelledby="editarModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/Usuario/Modificar" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editarModalLabel">Editar Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="Id" name="Id" />
+
+                    <div class="mb-3">
+                        <label for="Nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="Nombre" name="Nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="FechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+                        <input type="date" class="form-control" id="FechaNacimiento" name="FechaNacimiento" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Sexo" class="form-label">Sexo</label>
+                        <select class="form-select" id="Sexo" name="Sexo" required>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var editarModal = document.getElementById('editarModal');
+
+        editarModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+
+            // Obtener datos del botón
+            var id = button.getAttribute('data-id');
+            var nombre = button.getAttribute('data-nombre');
+            var fechaNacimiento = button.getAttribute('data-fechanac');
+            var sexo = button.getAttribute('data-sexo');
+
+            // Rellenar los campos del modal
+            editarModal.querySelector('#Id').value = id;
+            editarModal.querySelector('#Nombre').value = nombre;
+            editarModal.querySelector('#FechaNacimiento').value = fechaNacimiento;
+            editarModal.querySelector('#Sexo').value = sexo;
+        });
+    </script>
+}

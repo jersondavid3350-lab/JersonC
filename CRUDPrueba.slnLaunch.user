@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "CRUDWeb\\CRUDWeb.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "CRUDDAPI\\CRUDDAPI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

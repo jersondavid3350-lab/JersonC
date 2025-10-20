@@ -1,0 +1,12 @@
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.csproj.AssemblyReference.cache
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.AssemblyInfoInputs.cache
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.AssemblyInfo.cs
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.csproj.CoreCompileInputs.cache
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\bin\Debug\net8.0\CRUDData.deps.json
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\bin\Debug\net8.0\CRUDData.dll
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\bin\Debug\net8.0\CRUDData.pdb
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.dll
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\refint\CRUDData.dll
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\CRUDData.pdb
+C:\Users\JersonDavidCaraballo\source\repos\CRUDPrueba\CRUDData\obj\Debug\net8.0\ref\CRUDData.dll
